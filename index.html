@@ -56,7 +56,7 @@
 
   <!-- Google Fonts & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -71,7 +71,7 @@
   <style>
     /* Glassmorphism & Custom Glow */
     .glass-panel {
-      background: rgba(17, 25, 21, 0.82);
+      background: rgba(17, 25, 21, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(34, 197, 94, 0.2);
@@ -164,12 +164,6 @@
       z-index: 20;
     }
 
-    /* Cursor Spotlight Area */
-    .hero-spotlight-area {
-      position: relative;
-      background-radial: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(142, 255, 0, 0.08), transparent 40%);
-    }
-
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); }
@@ -187,7 +181,7 @@
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-400"></span>
       </span>
-      <span class="text-slate-300 font-medium">Status Izin Perangkat:</span>
+      <span class="text-slate-300 font-medium">Status Izin:</span>
       <span id="camStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
         <i class="fa-solid fa-camera mr-1"></i> Kamera: Siap
       </span>
@@ -211,14 +205,14 @@
       
       <!-- Brand Logo -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="window.navigatePage('landing')">
-        <div id="navBrandLogoIcon" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20 overflow-hidden">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20 overflow-hidden">
           <i class="fa-solid fa-face-smile-beam text-black text-xl"></i>
         </div>
         <div>
-          <span class="text-lg md:text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5" id="navBrandTitle">
+          <span class="text-lg md:text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
             GeoFace <span class="neon-text-green">Absensi</span>
           </span>
-          <span class="hidden sm:block text-[10px] text-slate-400 tracking-wider uppercase font-semibold">Smart Face & GPS Presensi</span>
+          <span class="hidden sm:block text-[10px] text-slate-400 tracking-wider uppercase font-semibold">Google Sheets & Drive Connected</span>
         </div>
       </div>
 
@@ -236,11 +230,7 @@
         </button>
 
         <!-- Auth Navigation State Buttons -->
-        <div id="navAuthButtons" class="flex items-center gap-2">
-          <button type="button" onclick="window.navigatePage('login')" class="px-4 py-2 rounded-xl bg-brand-400 hover:bg-brand-300 text-black font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm cursor-pointer">
-            <i class="fa-solid fa-right-to-bracket"></i> Masuk
-          </button>
-        </div>
+        <div id="navAuthButtons" class="flex items-center gap-2"></div>
       </div>
 
     </div>
@@ -250,15 +240,12 @@
   <main id="appContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- PAGE 1: PRE-LOGIN LANDING PAGE & HERO -->
-    <section id="landingView" class="hero-spotlight-area space-y-16">
-      
-      <!-- Split Hero Layout -->
+    <section id="landingView" class="space-y-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4 lg:pt-8" id="heroContainer">
         
-        <!-- Left Column: Headline & CTA (45%) -->
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-400/30 text-brand-300 text-xs font-semibold">
-            <i class="fa-solid fa-bolt text-brand-400"></i> Presensi Pintar Era Baru
+            <i class="fa-solid fa-cloud-bolt text-brand-400"></i> Terhubung Langsung ke Spreadsheet Anda
           </div>
 
           <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black text-white leading-tight tracking-tight">
@@ -266,10 +253,9 @@
           </h1>
 
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
-            Solusi absensi modern berbasis web dengan validasi radius geofencing kantor, peta interaktif real-time, dan verifikasi wajah live anti-fake.
+            Solusi absensi modern berbasis web dengan validasi radius geofencing kantor, peta interaktif real-time, dan penyimpanan foto langsung ke Google Drive & Spreadsheet.
           </p>
 
-          <!-- Quick Features Grid -->
           <div class="grid grid-cols-2 gap-3 pt-2">
             <div class="p-3.5 rounded-xl bg-white/5 border border-white/5 flex items-center gap-3">
               <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
@@ -285,8 +271,8 @@
                 <i class="fa-solid fa-camera"></i>
               </div>
               <div>
-                <h4 class="text-xs font-bold text-white">Face Selfie Capture</h4>
-                <p class="text-[11px] text-slate-400">Verifikasi wajah langsung</p>
+                <h4 class="text-xs font-bold text-white">Drive LH3 Upload</h4>
+                <p class="text-[11px] text-slate-400">Foto selfie masuk ke Drive</p>
               </div>
             </div>
           </div>
@@ -311,39 +297,32 @@
           </div>
         </div>
 
-        <!-- Right Column: Interactive 3D Card Showcase (55%) -->
-        <div class="lg:col-span-6 flex justify-center perspective-1000" id="heroCardWrapper">
+        <!-- Right Column: Interactive Card Showcase (Matching User's Reference) -->
+        <div class="lg:col-span-6 flex justify-center perspective-1000">
           <div id="heroInteractiveCard" class="moving-border-box double-accent-outline w-full max-w-md shadow-2xl transition-transform duration-200 ease-out">
             <div class="moving-border-content p-5 space-y-4">
               
-              <!-- Card Header -->
               <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div class="flex items-center gap-2">
                   <div class="w-3 h-3 rounded-full bg-red-500"></div>
                   <div class="w-3 h-3 rounded-full bg-amber-500"></div>
                   <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-                  <span class="text-xs font-mono text-slate-400 ml-1">geoface.presensi.live</span>
+                  <span class="text-xs font-mono text-slate-400 ml-1">database.spreadsheet.live</span>
                 </div>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  <i class="fa-solid fa-wifi"></i> Online GPS
+                  <i class="fa-solid fa-cloud-check"></i> Connected
                 </span>
               </div>
 
-              <!-- Hero Simulated Camera Frame with Face Overlay -->
+              <!-- Camera Frame with Face Overlay -->
               <div class="relative w-full h-44 rounded-xl bg-slate-900 overflow-hidden border border-emerald-500/30 flex items-center justify-center group">
                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Face Preview" class="w-full h-full object-cover opacity-60" />
-                
-                <!-- Face Box Overlay -->
                 <div class="absolute w-28 h-28 border-2 border-dashed border-brand-400 rounded-xl flex items-center justify-center animate-pulse-slow">
                   <div class="absolute -top-3 bg-brand-400 text-black text-[10px] font-bold px-2 py-0.2 rounded-full">
                     99.4% Face Match
                   </div>
                 </div>
-
-                <!-- Laser Line -->
                 <div class="scan-laser animate-scan-line"></div>
-
-                <!-- Floating Info Badge -->
                 <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur text-[10px] text-emerald-400 font-mono border border-white/10 flex items-center gap-1.5">
                   <i class="fa-solid fa-circle-check text-brand-400"></i> AI Wajah Terverifikasi
                 </div>
@@ -366,7 +345,6 @@
                 </div>
               </div>
 
-              <!-- Demo Action Button -->
               <button type="button" onclick="window.quickFillLogin('budi', '123')" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-brand-300 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-play"></i> Coba Demo Presensi Pegawai
               </button>
@@ -376,41 +354,6 @@
         </div>
 
       </div>
-
-      <!-- Features Highlights Section -->
-      <div class="pt-8 border-t border-white/10">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kenapa Memilih <span class="neon-text-green">GeoFace</span>?</h2>
-          <p class="text-slate-400 text-sm mt-2">Dibuat khusus untuk kemudahan presensi instansi, kantor, dan sekolah dengan akurasi tinggi.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-2xl glass-panel hover:border-brand-400/40 transition-all duration-300 group">
-            <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
-              <i class="fa-solid fa-crosshairs"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Peta & GPS Leaflet OSM</h3>
-            <p class="text-slate-400 text-sm leading-relaxed">Tampilan peta interaktif real-time, menampilkan detail jalan, kelurahan, dan koordinat tepat di layar Anda.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl glass-panel hover:border-brand-400/40 transition-all duration-300 group">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
-              <i class="fa-solid fa-shield-cat"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Anti-Fake GPS & Radius</h3>
-            <p class="text-slate-400 text-sm leading-relaxed">Sistem menghitung jarak meter pengguna terhadap kantor menggunakan formula Haversine. Di luar radius, presensi otomatis terkunci.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl glass-panel hover:border-brand-400/40 transition-all duration-300 group">
-            <div class="w-12 h-12 rounded-xl bg-lime-500/10 text-lime-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
-              <i class="fa-solid fa-sliders"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Admin Panel Lengkap</h3>
-            <p class="text-slate-400 text-sm leading-relaxed">Admin dapat menentukan titik kantor dengan klik di peta, mengatur radius toleransi, mengelola pegawai, dan mengekspor rekap absensi.</p>
-          </div>
-        </div>
-      </div>
-
     </section>
 
     <!-- PAGE 2: AUTHENTICATION / LOGIN VIEW -->
@@ -423,7 +366,7 @@
               <i class="fa-solid fa-fingerprint"></i>
             </div>
             <h2 class="text-2xl font-black text-white">Login Presensi</h2>
-            <p class="text-xs text-slate-400">Masukkan username dan password Anda untuk memulai</p>
+            <p class="text-xs text-slate-400">Masukkan username dan password Anda</p>
           </div>
 
           <form id="loginForm" onsubmit="window.handleLoginSubmit(event)" class="space-y-4">
@@ -455,7 +398,6 @@
             </button>
           </form>
 
-          <!-- Quick Demo Credentials -->
           <div class="pt-4 border-t border-white/10 text-center space-y-2">
             <p class="text-[11px] text-slate-400 font-medium">Akun Demo Cepat:</p>
             <div class="flex gap-2">
@@ -490,7 +432,6 @@
           </div>
         </div>
 
-        <!-- Shift & GPS Refresh -->
         <div class="flex items-center gap-3">
           <div class="text-right">
             <span class="text-[11px] text-slate-400 block">Jadwal Shift</span>
@@ -502,7 +443,7 @@
         </div>
       </div>
 
-      <!-- Presensi Layout (2 Columns: Camera + Map/GPS) -->
+      <!-- Presensi Layout (Camera + GPS Map) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         <!-- Left: Live Face Scanner Video (6 Cols) -->
@@ -525,7 +466,6 @@
               <canvas id="photoCanvas" class="hidden"></canvas>
               <img id="snapshotPreview" class="hidden absolute inset-0 w-full h-full object-cover z-30" alt="Snapshot" />
 
-              <!-- Face Frame Overlay -->
               <div id="faceFrameOverlay" class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-4">
                 <div class="w-48 h-56 sm:w-56 sm:h-64 border-2 border-dashed border-brand-400 rounded-3xl relative flex items-center justify-center animate-pulse-slow">
                   <div class="absolute -top-1 -left-1 w-5 h-5 border-t-4 border-l-4 border-brand-300 rounded-tl-lg"></div>
@@ -540,7 +480,6 @@
                 <div class="scan-laser animate-scan-line"></div>
               </div>
 
-              <!-- Camera Blocked Prompt Placeholder -->
               <div id="cameraBlockedPlaceholder" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-6 text-center space-y-3 z-40">
                 <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xl">
                   <i class="fa-solid fa-video-slash"></i>
@@ -568,12 +507,9 @@
 
         <!-- Right: GPS Map & Geofencing Card (6 Cols) -->
         <div class="lg:col-span-6 space-y-4">
-          
           <div class="rounded-2xl glass-panel border border-brand-500/30 overflow-hidden shadow-xl">
-            <!-- Map Container -->
             <div id="attendanceMap" class="custom-map-container bg-slate-950"></div>
 
-            <!-- Geocoded Details Panel (Matching Reference Image) -->
             <div class="p-4 sm:p-5 bg-gradient-to-b from-slate-900 to-slate-950 border-t border-brand-500/20 space-y-3">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -596,13 +532,12 @@
               </div>
 
               <div class="p-2.5 rounded-xl bg-black/40 border border-white/5 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>Kantor: <strong id="officeNameDisplay" class="text-slate-200">Kantor Pusat</strong></span>
+                <span>Kantor: <strong id="officeNameDisplay" class="text-slate-200">Kantor Palembang</strong></span>
                 <span>Batas Radius: <strong id="officeRadiusDisplay" class="text-brand-300">150 Meter</strong></span>
               </div>
             </div>
           </div>
 
-          <!-- Attendance Action Buttons -->
           <div class="grid grid-cols-2 gap-3">
             <button type="button" id="btnAbsenMasuk" onclick="window.processAttendance('MASUK')" class="py-3.5 rounded-xl bg-gradient-to-r from-brand-400 to-emerald-500 hover:from-brand-300 hover:to-emerald-400 text-black font-extrabold text-sm transition shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-98">
               <i class="fa-solid fa-arrow-right-to-bracket"></i> Presensi Masuk
@@ -621,7 +556,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-clock-rotate-left text-brand-400"></i>
-            <h3 class="font-bold text-white text-sm">Riwayat Presensi Saya Hari Ini</h3>
+            <h3 class="font-bold text-white text-sm">Riwayat Presensi Saya di Spreadsheet</h3>
           </div>
           <span class="text-xs text-slate-400" id="todayHistoryCount">Total: 0 Catatan</span>
         </div>
@@ -665,7 +600,7 @@
             <i class="fa-solid fa-user-check"></i>
           </div>
           <div>
-            <p class="text-xs text-slate-400">Presensi Hari Ini</p>
+            <p class="text-xs text-slate-400">Presensi Masuk</p>
             <h3 class="text-xl font-black text-white" id="statHadirHariIni">0</h3>
           </div>
         </div>
@@ -682,11 +617,11 @@
 
         <div class="p-4 rounded-2xl glass-panel border border-sky-500/20 flex items-center gap-4">
           <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl font-bold">
-            <i class="fa-solid fa-database"></i>
+            <i class="fa-solid fa-table"></i>
           </div>
           <div>
             <p class="text-xs text-slate-400">Database</p>
-            <h3 class="text-xs font-bold text-emerald-400">Google Sheets + Drive</h3>
+            <h3 class="text-xs font-bold text-emerald-400">Google Spreadsheet</h3>
           </div>
         </div>
       </div>
@@ -694,7 +629,7 @@
       <!-- Admin Tabs Navigation -->
       <div class="flex flex-wrap border-b border-white/10 gap-2 text-sm font-semibold">
         <button type="button" onclick="window.switchAdminTab('rekap')" id="tabBtnRekap" class="px-4 py-2.5 border-b-2 border-brand-400 text-brand-400 flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-list-check"></i> Rekap Presensi
+          <i class="fa-solid fa-list-check"></i> Rekap Presensi Spreadsheet
         </button>
         <button type="button" onclick="window.switchAdminTab('location')" id="tabBtnLocation" class="px-4 py-2.5 border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-map-pin"></i> Pengaturan Lokasi & Radius
@@ -710,10 +645,13 @@
           
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-white text-base">Semua Catatan Presensi</h3>
-              <p class="text-xs text-slate-400">Pantau foto selfie, koordinat geolokasi, dan ketepatan waktu pegawai.</p>
+              <h3 class="font-bold text-white text-base">Semua Catatan Presensi dari Spreadsheet</h3>
+              <p class="text-xs text-slate-400">Tersinkronisasi otomatis dengan Google Drive dan Google Sheets Anda.</p>
             </div>
             <div class="flex items-center gap-2">
+              <button type="button" onclick="window.fetchAdminDataFromBackend()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-rotate text-brand-400"></i> Refresh Data
+              </button>
               <button type="button" onclick="window.exportAttendanceCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-file-csv"></i> Export CSV
               </button>
@@ -743,7 +681,7 @@
                   <th class="px-3 py-2.5">Waktu</th>
                   <th class="px-3 py-2.5">Pegawai</th>
                   <th class="px-3 py-2.5">Tipe</th>
-                  <th class="px-3 py-2.5">Foto Wajah</th>
+                  <th class="px-3 py-2.5">Foto Wajah (Drive)</th>
                   <th class="px-3 py-2.5">Alamat & GPS</th>
                   <th class="px-3 py-2.5">Jarak Radius</th>
                   <th class="px-3 py-2.5">Status</th>
@@ -761,7 +699,7 @@
         <div class="p-5 rounded-2xl glass-panel space-y-5">
           <div>
             <h3 class="font-bold text-white text-base">Atur Titik Lokasi Kantor & Geofencing</h3>
-            <p class="text-xs text-slate-400">Klik di peta untuk memindahkan titik koordinat kantor atau ketik manual.</p>
+            <p class="text-xs text-slate-400">Klik di peta untuk memindahkan titik koordinat kantor.</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -805,7 +743,7 @@
                     <i class="fa-solid fa-crosshairs text-brand-400"></i> Ambil GPS Saya
                   </button>
                   <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-400 hover:bg-brand-300 text-black text-xs font-extrabold transition cursor-pointer">
-                    <i class="fa-solid fa-floppy-disk"></i> Simpan Lokasi
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan ke Sheet
                   </button>
                 </div>
               </form>
@@ -821,7 +759,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-white text-base">Daftar Akun Pegawai & Admin</h3>
-              <p class="text-xs text-slate-400">Kelola pengguna yang memiliki akses aplikasi.</p>
+              <p class="text-xs text-slate-400">Tersimpan di Sheet 'Users' Spreadsheet Anda.</p>
             </div>
             <button type="button" onclick="window.showAddUserModal()" class="px-3.5 py-2 rounded-xl bg-brand-400 hover:bg-brand-300 text-black font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-user-plus"></i> Tambah Pegawai
@@ -859,7 +797,7 @@
         <span class="font-bold text-white" id="footerBrandName">GeoFace Absensi</span>
         <span>• Solusi Presensi GPS & Kamera Wajah</span>
       </div>
-      <p id="footerCopyright">© 2026 GeoFace Absensi. Google Apps Script & Vercel Ready.</p>
+      <p id="footerCopyright">© 2026 GeoFace Absensi. Google Sheets & Vercel Synchronized.</p>
     </div>
   </footer>
 
@@ -876,38 +814,26 @@
   </div>
 
   <script>
-    /* ==========================================================
-       1. SAFE STORAGE ENGINE (PROTECTION AGAINST SANDBOX BLOCKS)
-       ========================================================== */
+    // URL Web App Google Apps Script Anda yang terhubung ke Spreadsheet & Drive
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyDr8KOFA-nCpjw_h5X4ljSqezoMvuGXY8fNx-rao8td0Bxln7o17aksw5lo532lGPymQ/exec";
+
     const inMemoryStorage = {};
     const safeStorage = {
       getItem(key) {
-        try {
-          return localStorage.getItem(key);
-        } catch (e) {
-          return inMemoryStorage[key] || null;
-        }
+        try { return localStorage.getItem(key); } catch (e) { return inMemoryStorage[key] || null; }
       },
       setItem(key, value) {
-        try {
-          localStorage.setItem(key, value);
-        } catch (e) {
-          inMemoryStorage[key] = String(value);
-        }
+        try { localStorage.setItem(key, value); } catch (e) { inMemoryStorage[key] = String(value); }
       },
       removeItem(key) {
-        try {
-          localStorage.removeItem(key);
-        } catch (e) {
-          delete inMemoryStorage[key];
-        }
+        try { localStorage.removeItem(key); } catch (e) { delete inMemoryStorage[key]; }
       }
     };
 
     const isGAS = (typeof google !== 'undefined' && google.script && google.script.run);
 
     const DEFAULT_OFFICE = {
-      name: "Kantor Pusat Palembang",
+      name: "Kantor Palembang Pelita",
       lat: -2.955170,
       lng: 104.737758,
       radius: 150,
@@ -927,16 +853,7 @@
     } catch(e) {}
 
     let usersList = DEFAULT_USERS;
-    try {
-      const savedUsers = safeStorage.getItem('geoface_users');
-      if (savedUsers) usersList = JSON.parse(savedUsers);
-    } catch(e) {}
-
     let attendanceLogs = [];
-    try {
-      const savedLogs = safeStorage.getItem('geoface_logs');
-      if (savedLogs) attendanceLogs = JSON.parse(savedLogs);
-    } catch(e) {}
 
     let mediaStream = null;
     let currentFacingMode = 'user';
@@ -952,27 +869,63 @@
     let adminOfficeMarker = null;
     let adminOfficeCircle = null;
 
-    /* ==========================================================
-       2. SAFE MODAL NOTIFICATION HELPER
-       ========================================================== */
-    function showNotification(options) {
-      if (typeof Swal !== 'undefined') {
-        const themeBg = document.documentElement.classList.contains('light') ? '#ffffff' : '#111915';
-        const themeColor = document.documentElement.classList.contains('light') ? '#0f172a' : '#ffffff';
-        return Swal.fire({
-          background: themeBg,
-          color: themeColor,
-          confirmButtonColor: '#22c55e',
-          ...options
+    /**
+     * Helper Komunikasi API (Bekerja di Vercel via fetch() dan di GAS via google.script.run)
+     */
+    async function callBackendApi(action, data = {}) {
+      if (isGAS) {
+        return new Promise((resolve) => {
+          if (action === "login") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).loginUser(data.username, data.password);
+          } else if (action === "submitAttendance") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).submitAttendance(data);
+          } else if (action === "getOfficeSettings") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).getOfficeSettings();
+          } else if (action === "updateOfficeSettings") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).updateOfficeSettings(data.settings || data);
+          } else if (action === "getAttendanceLogs") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).getAttendanceLogs(data.userId);
+          } else if (action === "getUsers") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).getUsersList();
+          } else if (action === "addUser") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).addUser(data.user || data);
+          } else if (action === "deleteUser") {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(err => resolve({ success: false, message: err.message })).deleteUser(data.userId);
+          } else {
+            resolve({ success: false, message: "Action tidak dikenal" });
+          }
         });
-      } else {
-        return Promise.resolve({ isConfirmed: true, value: true });
+      }
+
+      // Jalur Vercel / Eksternal Hosting via HTTP POST API
+      try {
+        const payload = { action, ...data };
+        const response = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const resJson = await response.json();
+        return resJson;
+      } catch (err) {
+        console.warn("Backend API call failed, using fallback:", err);
+        return { success: false, message: "Gagal terhubung ke Google Apps Script: " + err.message, networkError: true };
       }
     }
 
-    /* ==========================================================
-       3. NAVIGATION & ROUTING (ATTACHED TO WINDOW)
-       ========================================================== */
+    function showNotification(options) {
+      if (typeof Swal !== 'undefined') {
+        const isLight = document.documentElement.classList.contains('light');
+        return Swal.fire({
+          background: isLight ? '#ffffff' : '#111915',
+          color: isLight ? '#0f172a' : '#ffffff',
+          confirmButtonColor: '#22c55e',
+          ...options
+        });
+      }
+      return Promise.resolve({ isConfirmed: true, value: true });
+    }
+
     window.navigatePage = function(viewName) {
       const landing = document.getElementById('landingView');
       const login = document.getElementById('loginView');
@@ -1034,7 +987,7 @@
       }
     };
 
-    window.handleLoginSubmit = function(e) {
+    window.handleLoginSubmit = async function(e) {
       if (e && e.preventDefault) e.preventDefault();
       const uInput = document.getElementById('loginUsername');
       const pInput = document.getElementById('loginPassword');
@@ -1043,26 +996,24 @@
       const u = uInput.value.trim().toLowerCase();
       const p = pInput.value.trim();
 
-      if (isGAS) {
-        showNotification({ title: 'Memproses Login...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-        google.script.run.withSuccessHandler(res => {
-          if (typeof Swal !== 'undefined') Swal.close();
-          if (res && res.success) {
-            currentUser = res.user;
-            safeStorage.setItem('geoface_session', JSON.stringify(currentUser));
-            loginSuccessFeedback(currentUser);
-          } else {
-            showNotification({ icon: 'error', title: 'Login Gagal', text: (res ? res.message : 'Autentikasi gagal') });
-          }
-        }).loginUser(u, p);
+      showNotification({ title: 'Memeriksa Database Spreadsheet...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      const res = await callBackendApi("login", { username: u, password: p });
+      if (typeof Swal !== 'undefined') Swal.close();
+
+      if (res && res.success) {
+        currentUser = res.user;
+        safeStorage.setItem('geoface_session', JSON.stringify(currentUser));
+        loginSuccessFeedback(currentUser);
       } else {
+        // Fallback demo matching
         const found = usersList.find(user => user.username.toLowerCase() === u && user.password === p);
         if (found) {
           currentUser = found;
           safeStorage.setItem('geoface_session', JSON.stringify(found));
           loginSuccessFeedback(found);
         } else {
-          showNotification({ icon: 'error', title: 'Login Gagal', text: 'Username / Password salah (Gunakan: admin / 123 atau budi / 123)' });
+          showNotification({ icon: 'error', title: 'Login Gagal', text: (res ? res.message : 'Username atau password salah.') });
         }
       }
     };
@@ -1091,8 +1042,8 @@
     };
 
     window.handleLogout = function() {
-      if (isGAS && currentUser && currentUser.token) {
-        google.script.run.logoutUser(currentUser.token);
+      if (currentUser && currentUser.token) {
+        callBackendApi("logout", { token: currentUser.token });
       }
       currentUser = null;
       safeStorage.removeItem('geoface_session');
@@ -1113,75 +1064,6 @@
       }
     };
 
-    window.checkInitialPermissions = async function() {
-      if (navigator.permissions && navigator.permissions.query) {
-        try {
-          const cam = await navigator.permissions.query({ name: 'camera' });
-          updatePermissionBadge('camStatusBadge', cam.state, 'Kamera');
-        } catch(e) {}
-        try {
-          const gps = await navigator.permissions.query({ name: 'geolocation' });
-          updatePermissionBadge('gpsStatusBadge', gps.state, 'GPS');
-        } catch(e) {}
-      }
-    };
-
-    function updatePermissionBadge(badgeId, state, label) {
-      const badge = document.getElementById(badgeId);
-      if (!badge) return;
-      if (state === 'granted') {
-        badge.className = "px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-        badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i> ${label}: Aktif`;
-      } else if (state === 'denied') {
-        badge.className = "px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300 border border-red-500/30";
-        badge.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1 text-red-400"></i> ${label}: Diblokir`;
-      } else {
-        badge.className = "px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30";
-        badge.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1 text-amber-400"></i> ${label}: Siap`;
-      }
-    }
-
-    window.requestAllPermissions = function() {
-      showNotification({
-        title: 'Pengujian Izin Perangkat',
-        text: 'Klik "Izinkan" / "Allow" saat browser meminta akses Kamera & Lokasi GPS.',
-        icon: 'info',
-        confirmButtonText: 'Lanjutkan'
-      }).then(async () => {
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(
-            pos => updatePermissionBadge('gpsStatusBadge', 'granted', 'GPS'),
-            err => updatePermissionBadge('gpsStatusBadge', 'denied', 'GPS'),
-            { enableHighAccuracy: true }
-          );
-        }
-
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-            updatePermissionBadge('camStatusBadge', 'granted', 'Kamera');
-            stream.getTracks().forEach(t => t.stop());
-            showNotification({ icon: 'success', title: 'Izin Berhasil!', text: 'Kamera dan GPS siap digunakan.', timer: 1500, showConfirmButton: false });
-          } catch (err) {
-            updatePermissionBadge('camStatusBadge', 'denied', 'Kamera');
-          }
-        }
-      });
-    };
-
-    window.showPermissionGuide = function() {
-      showNotification({
-        title: 'Panduan Mengaktifkan Izin',
-        html: `
-          <div class="text-left text-xs text-slate-300 space-y-2">
-            <p><strong>Chrome / Edge:</strong> Klik ikon gembok 🔒 atau tune di sebelah kiri address bar ➔ Izinkan (Allow) Kamera & Lokasi.</p>
-            <p><strong>Safari iOS (iPhone):</strong> Klik tombol 'aA' di address bar ➔ Website Settings ➔ Set Camera & Location ke <em>Allow</em>.</p>
-          </div>
-        `,
-        icon: 'question'
-      });
-    };
-
     window.startCameraStream = async function() {
       const video = document.getElementById('webcamVideo');
       const placeholder = document.getElementById('cameraBlockedPlaceholder');
@@ -1197,13 +1079,11 @@
           });
           video.srcObject = mediaStream;
           if (placeholder) placeholder.classList.add('hidden');
-          updatePermissionBadge('camStatusBadge', 'granted', 'Kamera');
         } else {
           throw new Error("getUserMedia tidak didukung");
         }
       } catch (err) {
         if (placeholder) placeholder.classList.remove('hidden');
-        updatePermissionBadge('camStatusBadge', 'denied', 'Kamera');
       }
     };
 
@@ -1254,7 +1134,6 @@
 
       if (btnCapture) btnCapture.classList.add('hidden');
       if (btnRetake) btnRetake.classList.remove('hidden');
-      playCameraShutterSound();
     };
 
     window.retakeSnapshot = function() {
@@ -1270,22 +1149,6 @@
       if (btnCapture) btnCapture.classList.remove('hidden');
       if (btnRetake) btnRetake.classList.add('hidden');
     };
-
-    function playCameraShutterSound() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.setValueAtTime(800, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.3, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.08);
-      } catch(e) {}
-    }
 
     window.initEmployeeDashboard = function() {
       const nameEl = document.getElementById('userDisplayName');
@@ -1304,7 +1167,7 @@
         window.refreshGPSAndMap();
       }, 200);
 
-      window.renderUserTodayAttendance();
+      window.fetchUserTodayAttendance();
     };
 
     window.initAttendanceMap = function() {
@@ -1411,7 +1274,7 @@
       }
     }
 
-    window.processAttendance = function(type) {
+    window.processAttendance = async function(type) {
       if (!currentCapturedImage) {
         showNotification({ icon: 'warning', title: 'Foto Wajah Diperlukan', text: 'Silakan ambil foto selfie di kamera terlebih dahulu.' });
         return;
@@ -1437,64 +1300,55 @@
         address: userLocation.address
       };
 
-      if (isGAS) {
-        showNotification({ title: 'Menyimpan Presensi ke Drive & Sheet...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-        google.script.run.withSuccessHandler(res => {
-          if (typeof Swal !== 'undefined') Swal.close();
-          if (res && res.success) {
-            triggerSuccessAttendance(type, res.record.photoUrl || currentCapturedImage);
-          } else {
-            showNotification({ icon: 'error', title: 'Gagal', text: (res ? res.message : 'Penyimpanan gagal') });
-          }
-        }).submitAttendance(payload);
-      } else {
-        const newRecord = {
-          id: 'ATT-' + Date.now(),
-          userId: currentUser.id,
-          userName: currentUser.name,
-          userNip: currentUser.nip,
-          type: type,
-          timestamp: new Date().toISOString(),
-          timeFormatted: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB',
-          dateFormatted: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
-          photoUrl: currentCapturedImage,
-          lat: userLocation.lat,
-          lng: userLocation.lng,
-          address: userLocation.address,
-          distance: calculatedDistance,
-          statusRadius: 'VALID'
-        };
+      showNotification({
+        title: 'Menyimpan ke Google Spreadsheet & Drive...',
+        text: 'Mengunggah foto dan memverifikasi koordinat...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
 
-        attendanceLogs.unshift(newRecord);
-        safeStorage.setItem('geoface_logs', JSON.stringify(attendanceLogs));
-        triggerSuccessAttendance(type, currentCapturedImage);
+      const res = await callBackendApi("submitAttendance", payload);
+      if (typeof Swal !== 'undefined') Swal.close();
+
+      if (res && res.success) {
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+        }
+        showNotification({
+          icon: 'success',
+          title: `Presensi ${type} Berhasil!`,
+          html: `<p class="text-xs text-slate-300">Tersimpan di Spreadsheet.<br>Waktu: ${new Date().toLocaleTimeString('id-ID')} WIB<br>Lokasi: ${userLocation.address}</p>`
+        });
+        window.retakeSnapshot();
+        window.fetchUserTodayAttendance();
+      } else {
+        showNotification({
+          icon: 'error',
+          title: 'Gagal Menyimpan',
+          text: (res ? res.message : 'Terjadi kendala saat mengirim data ke Spreadsheet.')
+        });
       }
     };
 
-    function triggerSuccessAttendance(type, photoUrl) {
-      if (typeof confetti === 'function') {
-        confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+    window.fetchUserTodayAttendance = async function() {
+      if (!currentUser) return;
+      const res = await callBackendApi("getAttendanceLogs", { userId: currentUser.id });
+      if (res && res.success && Array.isArray(res.data)) {
+        attendanceLogs = res.data;
       }
-      showNotification({
-        icon: 'success',
-        title: `Presensi ${type} Berhasil!`,
-        html: `<p class="text-xs text-slate-300">Waktu: ${new Date().toLocaleTimeString('id-ID')} WIB<br>Lokasi: ${userLocation.address}</p>`
-      });
-      window.retakeSnapshot();
       window.renderUserTodayAttendance();
-    }
+    };
 
     window.renderUserTodayAttendance = function() {
       const tbody = document.getElementById('userTodayTableBody');
       const countEl = document.getElementById('todayHistoryCount');
       if (!tbody || !currentUser) return;
 
-      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-      const userLogs = attendanceLogs.filter(l => l.userId === currentUser.id && (l.dateFormatted === todayStr || !l.dateFormatted));
+      const userLogs = attendanceLogs.filter(l => l.userId === currentUser.id);
 
       if (countEl) countEl.textContent = `Total: ${userLogs.length} Catatan`;
       if (userLogs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500 italic">Belum ada catatan presensi hari ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-500 italic">Belum ada catatan presensi di spreadsheet.</td></tr>`;
         return;
       }
 
@@ -1507,7 +1361,7 @@
             </span>
           </td>
           <td class="px-3.5 py-3">
-            <img src="${log.photoUrl}" onclick="window.openPhotoModal('${log.photoUrl}', '${log.userName} (${log.type})')" class="w-9 h-9 rounded-lg object-cover border border-brand-500/40 cursor-pointer hover:scale-110 transition shadow" />
+            <img src="${log.photoUrl || currentCapturedImage}" onclick="window.openPhotoModal('${log.photoUrl || currentCapturedImage}', '${log.userName} (${log.type})')" class="w-9 h-9 rounded-lg object-cover border border-brand-500/40 cursor-pointer hover:scale-110 transition shadow" />
           </td>
           <td class="px-3.5 py-3 max-w-xs truncate text-[11px]" title="${log.address}">${log.address}</td>
           <td class="px-3.5 py-3 font-mono text-xs">${log.distance} m</td>
@@ -1516,14 +1370,8 @@
       `).join('');
     };
 
-    window.initAdminDashboard = function() {
-      const totalPegawaiEl = document.getElementById('statTotalPegawai');
-      const radiusMeterEl = document.getElementById('statRadiusMeter');
-      const hadirHariIniEl = document.getElementById('statHadirHariIni');
-
-      if (totalPegawaiEl) totalPegawaiEl.textContent = usersList.length;
-      if (radiusMeterEl) radiusMeterEl.textContent = `${officeSettings.radius} m`;
-      if (hadirHariIniEl) hadirHariIniEl.textContent = attendanceLogs.length;
+    window.initAdminDashboard = async function() {
+      window.fetchAdminDataFromBackend();
 
       const nameInput = document.getElementById('settingOfficeName');
       const latInput = document.getElementById('settingOfficeLat');
@@ -1539,9 +1387,39 @@
       if (radSliderVal) radSliderVal.textContent = `${officeSettings.radius} m`;
       if (addrInput) addrInput.value = officeSettings.address;
 
+      setTimeout(window.initAdminPickerMap, 200);
+    };
+
+    window.fetchAdminDataFromBackend = async function() {
+      // Ambil data Settings
+      const setRes = await callBackendApi("getOfficeSettings");
+      if (setRes && setRes.success && setRes.data) {
+        officeSettings = setRes.data;
+        safeStorage.setItem('geoface_office', JSON.stringify(officeSettings));
+      }
+
+      // Ambil data Pegawai
+      const userRes = await callBackendApi("getUsers");
+      if (userRes && userRes.success && Array.isArray(userRes.data)) {
+        usersList = userRes.data;
+      }
+
+      // Ambil semua Presensi
+      const logRes = await callBackendApi("getAttendanceLogs");
+      if (logRes && logRes.success && Array.isArray(logRes.data)) {
+        attendanceLogs = logRes.data;
+      }
+
+      const totalPegawaiEl = document.getElementById('statTotalPegawai');
+      const radiusMeterEl = document.getElementById('statRadiusMeter');
+      const hadirHariIniEl = document.getElementById('statHadirHariIni');
+
+      if (totalPegawaiEl) totalPegawaiEl.textContent = usersList.length;
+      if (radiusMeterEl) radiusMeterEl.textContent = `${officeSettings.radius} m`;
+      if (hadirHariIniEl) hadirHariIniEl.textContent = attendanceLogs.length;
+
       window.renderAdminAttendanceTable();
       window.renderAdminUsersTable();
-      setTimeout(window.initAdminPickerMap, 200);
     };
 
     window.switchAdminTab = function(tabName) {
@@ -1635,7 +1513,7 @@
       }
     };
 
-    window.saveOfficeSettings = function(e) {
+    window.saveOfficeSettings = async function(e) {
       if (e && e.preventDefault) e.preventDefault();
       const nameInput = document.getElementById('settingOfficeName');
       const latInput = document.getElementById('settingOfficeLat');
@@ -1651,14 +1529,12 @@
         address: addrInput ? addrInput.value : officeSettings.address
       };
 
-      if (isGAS) {
-        google.script.run.withSuccessHandler(res => {
-          showNotification({ icon: 'success', title: 'Disimpan!', text: (res ? res.message : 'Lokasi kantor diperbarui'), timer: 1200, showConfirmButton: false });
-        }).updateOfficeSettings(officeSettings);
-      } else {
-        safeStorage.setItem('geoface_office', JSON.stringify(officeSettings));
-        showNotification({ icon: 'success', title: 'Disimpan!', text: 'Lokasi kantor dan radius diperbarui.', timer: 1200, showConfirmButton: false });
-      }
+      showNotification({ title: 'Menyimpan Pengaturan ke Spreadsheet...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      const res = await callBackendApi("updateOfficeSettings", { settings: officeSettings });
+      if (typeof Swal !== 'undefined') Swal.close();
+
+      safeStorage.setItem('geoface_office', JSON.stringify(officeSettings));
+      showNotification({ icon: 'success', title: 'Berhasil Disimpan!', text: (res ? res.message : 'Lokasi kantor diperbarui di Spreadsheet.'), timer: 1500, showConfirmButton: false });
 
       const radiusMeterEl = document.getElementById('statRadiusMeter');
       if (radiusMeterEl) radiusMeterEl.textContent = `${officeSettings.radius} m`;
@@ -1669,7 +1545,7 @@
       if (!tbody) return;
 
       if (attendanceLogs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-500 italic">Belum ada data presensi yang tercatat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-500 italic">Belum ada data presensi di spreadsheet.</td></tr>`;
         return;
       }
 
@@ -1743,9 +1619,9 @@
         return;
       }
 
-      let csv = "ID,Nama,NIP,Tipe,Tanggal,Waktu,Latitude,Longitude,Jarak_Meter,Status_Radius,Alamat\n";
+      let csv = "ID,Nama,NIP,Tipe,Tanggal,Waktu,Latitude,Longitude,Jarak_Meter,Status_Radius,Alamat,PhotoURL\n";
       attendanceLogs.forEach(row => {
-        csv += `"${row.id}","${row.userName}","${row.userNip}","${row.type}","${row.dateFormatted}","${row.timeFormatted}","${row.lat}","${row.lng}","${row.distance}","VALID","${(row.address||'').replace(/"/g, '""')}"\n`;
+        csv += `"${row.id}","${row.userName}","${row.userNip}","${row.type}","${row.dateFormatted}","${row.timeFormatted}","${row.lat}","${row.lng}","${row.distance}","VALID","${(row.address||'').replace(/"/g, '""')}","${row.photoUrl||''}"\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1821,25 +1697,21 @@
           }
           return { name, nip: nip || 'PEG-' + Math.floor(1000 + Math.random() * 9000), username, password };
         }
-      }).then(result => {
+      }).then(async (result) => {
         if (result && result.isConfirmed) {
           const data = result.value;
-          usersList.push({ id: 'USR-' + Date.now(), name: data.name, nip: data.nip, username: data.username, password: data.password, role: 'Pegawai' });
-          safeStorage.setItem('geoface_users', JSON.stringify(usersList));
-          window.renderAdminUsersTable();
-          const totalEl = document.getElementById('statTotalPegawai');
-          if (totalEl) totalEl.textContent = usersList.length;
+          showNotification({ title: 'Menyimpan Pegawai ke Spreadsheet...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          await callBackendApi("addUser", { user: data });
+          window.fetchAdminDataFromBackend();
           showNotification({ icon: 'success', title: 'Pegawai Ditambahkan!', timer: 1200, showConfirmButton: false });
         }
       });
     };
 
-    window.deleteUser = function(userId) {
-      usersList = usersList.filter(u => u.id !== userId);
-      safeStorage.setItem('geoface_users', JSON.stringify(usersList));
-      window.renderAdminUsersTable();
-      const totalEl = document.getElementById('statTotalPegawai');
-      if (totalEl) totalEl.textContent = usersList.length;
+    window.deleteUser = async function(userId) {
+      showNotification({ title: 'Menghapus Pegawai...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await callBackendApi("deleteUser", { userId: userId });
+      window.fetchAdminDataFromBackend();
     };
 
     window.openPhotoModal = function(imgSrc, title) {
@@ -1879,7 +1751,6 @@
     };
 
     window.addEventListener('load', () => {
-      // Init Live Clock
       function updateClock() {
         const now = new Date();
         const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
@@ -1892,7 +1763,6 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      // Restore Theme
       if (safeStorage.getItem('geoface_theme') === 'light') {
         document.documentElement.classList.remove('dark');
         document.documentElement.classList.add('light');
@@ -1900,55 +1770,20 @@
         if (icon) icon.classList.replace('fa-moon', 'fa-sun');
       }
 
-      // Restore Session
       const savedSession = safeStorage.getItem('geoface_session');
       if (savedSession) {
-        try {
-          currentUser = JSON.parse(savedSession);
-        } catch(e) {
-          currentUser = null;
-        }
+        try { currentUser = JSON.parse(savedSession); } catch(e) { currentUser = null; }
       }
 
-      window.checkInitialPermissions();
       window.updateAuthNavUI();
 
-      // Init 3D Tilt & Cursor Spotlight
-      const heroArea = document.getElementById('heroContainer');
-      const card = document.getElementById('heroInteractiveCard');
-      if (heroArea && card) {
-        heroArea.addEventListener('mousemove', (e) => {
-          const rect = heroArea.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          
-          heroArea.style.setProperty('--mouse-x', `${x}px`);
-          heroArea.style.setProperty('--mouse-y', `${y}px`);
-
-          const cardRect = card.getBoundingClientRect();
-          const cardCenterX = cardRect.left + cardRect.width / 2;
-          const cardCenterY = cardRect.top + cardRect.height / 2;
-          
-          const rotateX = ((e.clientY - cardCenterY) / 25) * -1;
-          const rotateY = (e.clientX - cardCenterX) / 25;
-
-          card.style.transform = `perspective(1000px) rotateX(${Math.max(-6, Math.min(6, rotateX))}deg) rotateY(${Math.max(-6, Math.min(6, rotateY))}deg) scale3d(1.01, 1.01, 1.01)`;
-        });
-
-        heroArea.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
-      }
-
-      // GAS Sync if available
-      if (isGAS) {
-        google.script.run.withSuccessHandler(res => {
-          if (res && res.success) {
-            officeSettings = res.data;
-            safeStorage.setItem('geoface_office', JSON.stringify(officeSettings));
-          }
-        }).getOfficeSettings();
-      }
+      // Sinkronkan konfigurasi kantor dari Spreadsheet saat startup
+      callBackendApi("getOfficeSettings").then(res => {
+        if (res && res.success && res.data) {
+          officeSettings = res.data;
+          safeStorage.setItem('geoface_office', JSON.stringify(officeSettings));
+        }
+      });
     });
   </script>
 
